@@ -17,10 +17,9 @@ This repository contains the implementation of a multi-modal deep learning frame
 6. [Evaluation Metrics](#evaluation-metrics)
 7. [Ethical Considerations](#ethical-considerations)
 8. [Repository Structure](#repository-structure)
-9. [Installation & Usage](#installation--usage)
-10. [Expected Outcomes](#expected-outcomes)
-11. [References](#references)
-12. [License](#license)
+9. [Outcomes](#outcomes)
+10. [References](#references)
+11. [License](#license)
 
 ---
 
@@ -58,19 +57,19 @@ The goal is to determine whether 3D analysis provides a significant diagnostic a
 For 2D models, we extract the center slice from each OCT volume. This provides a representative 2D cross-section of the retinal structure.
 
 **Example of a Clean 2D B-scan (Center Slice):**  
-![Clean 2D B-scan](assets/2dbscansampleclean.jpg)
+<img src="assets/2dbscansampleclean.jpg" alt="Clean 2D B-scan" width="50%" />
 
 ### 3D Data Preparation
-For 3D models, we convert the entire OCT volume into a point cloud representation, preserving spatial relationships between retinal layers.
+For 3D models, we convert the entire OCT volume into a point cloud representation, preserving spatial relationships between retinal layers. Xml files are extracted and converted to get the points of each 9 layers. Before training they will be downsampled and augmented(rigid transforms). The layer information will be given to the model as embedding.
 
 **3D Point Cloud Representation of OCT Volume:**  
 ![3D Point Cloud](assets/3dpointcloudsample.png)
 
 ### Data Quality Challenges
-Real clinical data often contains noise and artifacts. Below is an example of a poor-quality scan, illustrating the challenges in data collection:
+Real clinical data often contains noise and artifacts. Below is an example of a poor-quality scan, illustrating the challenges in data collection, we had to eliminate them:
 
 **Challenging Real-World Example (Poor Quality Scan):**  
-![Bad Quality B-scan](assets/bad_bscan.jpg)
+<img src="assets/bad_bscan.jpg" alt="Bad Quality B-scan" width="50%" />
 
 ### Data Extraction & Anonymization
 Clinical data was extracted from the Optavue application and subsequently anonymized to protect patient privacy. All personal identifiers were removed and replaced with unique codes. Detailed steps are documented [here](data_processing_anonymization.md).
@@ -124,4 +123,3 @@ Performance comparison between 2D and 3D approaches will be conducted to determi
 ---
 
 ## Repository Structure
-...
