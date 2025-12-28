@@ -7,6 +7,7 @@ This repository contains the implementation and training pipeline for a **3D Poi
 The core objective of this project is to leverage 3D geometric deep learning to analyze retinal thickness and structural changes associated with Alzheimer's. The pipeline involves converting segmented OCT layers into 3D point clouds, initializing the model with weights transfer-learned from the OCTA500 dataset, and fine-tuning using advanced regularization techniques.
 
 ![3D Point Cloud Sample](3dpointcloudsample.png)
+
 *Figure 1: Sample visualization of a retinal point cloud used in this study.*
 
 ## Data Preprocessing
@@ -23,8 +24,9 @@ We perform strict quality control to ensure model robustness.
 * **Rigid Transforms:** When converting the volumetric data to point clouds, rigid transformations were applied to standardize the orientation and alignment of the retinal surfaces.
 * **Sampling:** The point clouds are resampled to a fixed size of **1024 points** per sample during training.
 * **Feature Engineering:** anatomical layer IDs are embedded as features alongside the spatial (XYZ) coordinates.
-* 
+  
 ![3D Downsampled Point Cloud](3ddownsampled.png)
+
 *Figure 1: Sample visualization of a retinal point cloud downsampled to 1024 points.*
 ## Model Architecture
 
@@ -74,7 +76,7 @@ To ensure reliable predictions, we utilize an offline TTA approach:
 
 Through rigorous 5-fold cross-validation, the model achieved a **Mean AUC of 0.77**. 
 
-Given the constraints of the dataset—specifically the limited sample size and the presence of noise artifacts—this performance is considered highly promising. It demonstrates that the proposed pipeline, utilizing Linear Mode Connectivity and rigorous preprocessing, effectively extracts diagnostic features from 3D retinal point clouds despite data challenges.
+Given the constraints of the dataset, specifically the limited sample size and the presence of noise artifacts, this performance is considered highly promising. It demonstrates that the proposed pipeline, utilizing Linear Mode Connectivity and rigorous preprocessing, effectively extracts diagnostic features from 3D retinal point clouds despite data challenges.
 
 ## File Structure
 
