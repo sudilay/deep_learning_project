@@ -19,7 +19,6 @@ This repository contains the implementation of a multi-modal deep learning frame
 8. [Repository Structure](#repository-structure)
 9. [Outcomes](#outcomes)
 10. [References](#references)
-11. [License](#license)
 
 ---
 
@@ -109,7 +108,7 @@ Models are evaluated using:
 - 5-fold cross-validation for statistical reliability
 - Optimizer comparison (SGD, Adam, Adabelief)
 
-Performance comparison between 2D and 3D approaches will be conducted to determine the most effective modality.
+All models are compared with the same 5-fold cross-validation protocol, so 2D and 3D results can be compared (see [Outcomes](#outcomes)).
 
 ---
 
@@ -123,3 +122,44 @@ Performance comparison between 2D and 3D approaches will be conducted to determi
 ---
 
 ## Repository Structure
+
+| Path | Contents |
+|---|---|
+| `antalya_data_preproc.ipynb` | Data cleaning, duplicate removal and exclusion of low-quality scans |
+| `augmentation.ipynb` | 2D augmentation experiments on B-scans |
+| `antalya2D/Resnet50/` | ResNet-50 fine-tuning with augmentation and test-time augmentation (TTA) |
+| `antalya2D/CustomCnn/` | Custom CNN baseline and a regularised variant |
+| `antalya2D/Vitlarge/` | ViT-Large: frozen, partially unfrozen, and gradient accumulation with SAM |
+| `antalya2D/Retfound/` | RetFound foundation model, frozen and fine-tuned |
+| `antalya2D/Ensemble4.ipynb` | Ensemble of the four 2D models |
+| `resnet_modal/` | ResNet runs with 4-fold and 5-fold cross-validation |
+| `3D_antalya/` | PointNet++ on layer point clouds: preprocessing, OCTA-500 pretraining, fine-tuning ([details](3D_antalya/README.md)) |
+| `data_processing_anonymization.md` | Data extraction and anonymisation steps |
+| `assets/` | Figures used in this README |
+
+---
+
+## Outcomes
+
+Mean scores over the 5 cross-validation folds, as saved in the notebook outputs (AD vs. healthy control). Notebooks without saved outputs (Custom CNN, the ensemble, ViT-Large v3) are not listed.
+
+| Model | Input | Accuracy | F1 | AUC | Notebook |
+|---|---|---|---|---|---|
+| ResNet-50 + augmentation + TTA | 2D center B-scan | 0.79 | 0.71 | **0.80** | `antalya2D/Resnet50/resnet50_aug3_v2.ipynb` |
+| RetFound, fine-tuned | 2D center B-scan | – | 0.71 | 0.63 | `antalya2D/Retfound/no_overfit_newaug3_...ipynb` |
+| RetFound, frozen | 2D center B-scan | – | 0.65 | 0.58 | `antalya2D/Retfound/retfound_frozen.ipynb` |
+| ViT-Large | 2D center B-scan | – | 0.61 | 0.54 | `antalya2D/Vitlarge/vitlarge.ipynb` |
+| ViT-Large, partially unfrozen | 2D center B-scan | – | 0.53 | 0.52 | `antalya2D/Vitlarge/vitlargev2_partialunfreeze.ipynb` |
+| PointNet++ (layer embedding, OCTA-500 pretraining) | 3D layer point cloud | – | – | 0.77 | `3D_antalya/antalya3Dbest.ipynb` |
+
+- With only 31 participants, fold-to-fold variance is large (for example, frozen RetFound AUC 0.58 ± 0.23), so differences of a few points are not significant.
+- The CNN (ResNet-50) and the 3D PointNet++ reach similar AUC (0.80 and 0.77). The large transformer models (ViT-Large, RetFound) do not transfer well to this small dataset.
+
+---
+
+## References
+
+- B. Şahin et al., "Alzheimer-OCT Dataset and Detection of Alzheimer's Disease using Deep Learning," *2026 34th Signal Processing and Communications Applications Conference (SIU)*, İstanbul, 2026. doi: [10.1109/SIU71813.2026.11636401](https://doi.org/10.1109/SIU71813.2026.11636401)
+- "Layer-Embedded 3D PointNet++ for Retinal Disease Classification from OCT Point Clouds," *2026 11th International Conference on Computer Science and Engineering (UBMK)*, 2026. doi: [10.1109/UBMK71847.2026.11745271](https://doi.org/10.1109/UBMK71847.2026.11745271)
+- Alzheimer-OCT (AOCT) Dataset, Aperta (TÜBİTAK ULAKBİM), 2026. doi: [10.48623/aperta.287592](https://doi.org/10.48623/aperta.287592)
+- OCTA-500: M. Li et al., "OCTA-500: A retinal dataset for optical coherence tomography angiography study," *Medical Image Analysis*, 2024.
