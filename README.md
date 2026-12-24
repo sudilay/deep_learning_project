@@ -2,9 +2,11 @@
 
 This repository contains the implementation of a multi-modal deep learning framework for detecting Alzheimer's Disease (AD) using Optical Coherence Tomography (OCT) and OCT Angiography (OCTA) data. The project explores both 2D and 3D deep learning approaches to analyze retinal scans for early, non-invasive diagnosis of Alzheimer's Disease.
 
-**Authors:** Gonca Kaplan, Sude Dilay Tunc, Busra Sahin
+**Authors:** Gonca Kaplan, Sude Dilay Tunc, Busra Sahin  
 **Affiliation:** Artificial Intelligence and Data Engineering, Computer and Informatics, ITU  
-**Course:** YZV302E Deep Learning Term Project
+**Course:** YZV302E Deep Learning Term Project  
+**Paper:** [Alzheimer-OCT Dataset and Detection of Alzheimer's Disease using Deep Learning](https://doi.org/10.1109/SIU71813.2026.11636401), IEEE SIU 2026  
+**Dataset:** [Alzheimer-OCT (AOCT) on Aperta](https://doi.org/10.48623/aperta.287592)
 
 ---
 
